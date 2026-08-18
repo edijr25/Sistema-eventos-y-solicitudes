@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Tokens de tema "Señalética industrial HSE" ----
+   Reglas:
+   - Fondos SIEMPRE sólidos (cero alpha). El único alpha permitido es el
+     backdrop del modal (bg-black/60) y rings de focus muy sutiles.
+   - Las tintas sobre color (*-ink) son carbón oscuro #10161C en AMBOS modos
+     ("negro sobre color"), con contraste >= 4.5:1 verificado sobre cada fondo. */
+:root {
+  --bg: 244 245 247;
+  --surface: 255 255 255;
+  --surface-alt: 237 239 242;
+  --border: 227 230 234;
+  --text: 26 34 48;
+  --text-secondary: 91 100 112;
+  --sidebar: 16 22 28;
+  --sidebar-hover: 28 39 51;
+  --sidebar-border: 42 51 64;
+  --accent: 232 150 12;
+  --accent-hover: 201 127 9;
+  --accent-ink: 16 22 28;
+  --success: 30 158 99;
+  --success-hover: 23 132 81;
+  --success-ink: 16 22 28;
+  --danger: 218 79 79;
+  --danger-hover: 183 52 52;
+  --danger-ink: 16 22 28;
+  --info: 59 127 209;
+  --info-hover: 46 109 180;
+  --info-ink: 16 22 28;
+  --violet: 154 91 247;
+  --violet-hover: 131 72 232;
+  --violet-ink: 16 22 28;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 15 20 26;
+  --surface: 23 29 38;
+  --surface-alt: 31 39 49;
+  --border: 42 51 64;
+  --text: 232 236 241;
+  --text-secondary: 154 165 177;
+  --sidebar: 16 22 28;
+  --sidebar-hover: 28 39 51;
+  --sidebar-border: 42 51 64;
+  --accent: 245 165 36;
+  --accent-hover: 255 187 74;
+  --accent-ink: 16 22 28;
+  --success: 43 182 115;
+  --success-hover: 62 202 138;
+  --success-ink: 16 22 28;
+  --danger: 226 85 85;
+  --danger-hover: 243 109 109;
+  --danger-ink: 16 22 28;
+  --info: 76 143 221;
+  --info-hover: 101 164 233;
+  --info-ink: 16 22 28;
+  --violet: 142 97 247;
+  --violet-hover: 167 139 250;
+  --violet-ink: 16 22 28;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", sans-serif;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.3);
+  }
+}
+
+/* Firma visual: cinta de peligro ámbar/negro. Uso MUY moderado. */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e8960c 0 12px,
+    #10161c 12px 24px
+  );
+}
+
+/* Fondo del login: cuadrícula técnica con viñeta radial.
+   La máscara solo suaviza el patrón sobre --bg (no es un fondo translúcido). */
+.login-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(var(--border)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(var(--border)) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+}

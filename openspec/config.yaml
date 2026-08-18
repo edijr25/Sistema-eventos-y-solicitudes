@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  Monorepo (no git) with two JS packages:
+  - frontend-ssa: React 18 SPA, Vite 5, Tailwind CSS 3, Axios, React Router 6, Recharts. Plain JS (no TypeScript).
+  - mock-server: Express 5 REST mock with JSON Web Token auth + CORS. ESM ("type": "module").
+  Testing: no test runner, linter, type checker, or formatter configured in either package.
+  Style: ES modules; Vite SPA structure; Express routes in index.js.
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    guidelines:
+      - Follow existing code patterns (plain JS, ESM)
+    tdd: false           # No test runner installed; RED-GREEN-REFACTOR unavailable
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "npm run build"   # frontend-ssa build script
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
+
+testing:
+  strict_tdd: false
+  detected: "2026-08-16"
+  runner: none
+  layers:
+    unit: none
+    integration: none
+    e2e: none
+  coverage:
+    available: false
+    command: ""
+  quality:
+    linter: none
+    type_checker: none
+    formatter: none
+  notes: |
+    Neither package.json defines test scripts or test dependencies
+    (frontend-ssa: dev/build/preview only; mock-server: start only).
+    Strict TDD stays disabled until a runner is installed
+    (e.g. Vitest + Testing Library for frontend, Node test runner / supertest for the mock).

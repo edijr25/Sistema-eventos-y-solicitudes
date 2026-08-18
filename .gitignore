@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+log
+log.txt
+log-dev.log
+log-vite.txt
+vite.log
+mock-server.log
+
+# Configuración local de herramientas (editor / agentes)
+.atl/
+.opencode/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.bak
